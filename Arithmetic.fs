@@ -1,42 +1,64 @@
-module Arithmetic
+function arithmeticOperations() {
+  function add(left, right) {
+    if (left === null || left === undefined || right === null || right === undefined) {
+      return { ok: false, error: "Inputs cannot be null or undefined." };
+    }
+    if (typeof left !== "number" || !Number.isFinite(left) || typeof right !== "number" || !Number.isFinite(right)) {
+      return { ok: false, error: "Inputs must be finite numbers." };
+    }
+    if (left < 0 || right < 0) {
+      return { ok: false, error: "Inputs cannot be negative." };
+    }
 
-// Қосу функциясы
-let add a b =
-    if a < 0.0 || b < 0.0 then
-        Error "Теріс сан енгізуге болмайды!"
-    else
-        Ok (a + b)
+    return { ok: true, value: left + right };
+  }
 
-// Азайту функциясы
-let subtract a b =
-    if a < 0.0 || b < 0.0 then
-        Error "Теріс сан енгізуге болмайды!"
-    else
-        Ok (a - b)
+  function subtract(left, right) {
+    if (left === null || left === undefined || right === null || right === undefined) {
+      return { ok: false, error: "Inputs cannot be null or undefined." };
+    }
+    if (typeof left !== "number" || !Number.isFinite(left) || typeof right !== "number" || !Number.isFinite(right)) {
+      return { ok: false, error: "Inputs must be finite numbers." };
+    }
+    if (left < 0 || right < 0) {
+      return { ok: false, error: "Inputs cannot be negative." };
+    }
 
-// Көбейту функциясы
-let multiply a b =
-    if a < 0.0 || b < 0.0 then
-        Error "Теріс сан енгізуге болмайды!"
-    else
-        Ok (a * b)
+    return { ok: true, value: left - right };
+  }
 
-// Бөлу функциясы
-let divide a b =
-    if a < 0.0 || b < 0.0 then
-        Error "Теріс сан енгізуге болмайды!"
-    elif b = 0.0 then
-        Error "Нөлге бөлуге болмайды!"
-    else
-        Ok (a / b)
+  function multiply(left, right) {
+    if (left === null || left === undefined || right === null || right === undefined) {
+      return { ok: false, error: "Inputs cannot be null or undefined." };
+    }
+    if (typeof left !== "number" || !Number.isFinite(left) || typeof right !== "number" || !Number.isFinite(right)) {
+      return { ok: false, error: "Inputs must be finite numbers." };
+    }
+    if (left < 0 || right < 0) {
+      return { ok: false, error: "Inputs cannot be negative." };
+    }
 
-// Массивті тексеру функциясы
-let validateArray (values: obj array) =
-    values
-    |> Array.forall (fun value ->
-        match value with
-        | null -> false
-        | :? string -> false
-        | :? float as number -> number >= 0.0 && not (System.Double.IsNaN(number) || System.Double.IsInfinity(number))
-        | :? int as number -> number >= 0
-        | _ -> false)
+    return { ok: true, value: left * right };
+  }
+
+  function divide(left, right) {
+    if (left === null || left === undefined || right === null || right === undefined) {
+      return { ok: false, error: "Inputs cannot be null or undefined." };
+    }
+    if (typeof left !== "number" || !Number.isFinite(left) || typeof right !== "number" || !Number.isFinite(right)) {
+      return { ok: false, error: "Inputs must be finite numbers." };
+    }
+    if (left < 0 || right < 0) {
+      return { ok: false, error: "Inputs cannot be negative." };
+    }
+    if (right === 0) {
+      return { ok: false, error: "Division by zero is not allowed." };
+    }
+
+    return { ok: true, value: left / right };
+  }
+
+  return { add, subtract, multiply, divide };
+}
+
+module.exports = arithmeticOperations;
